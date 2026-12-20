@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { format, isSaturday, parseISO } from 'date-fns';
+import { format } from 'date-fns';
 import { FormLayout } from '@/visual-components/form-layout/form-layout.tsx';
 import { Typography } from '@/visual-components/typography/typography.tsx';
 import { ProcessNavigationLayout } from '@/visual-components/process-navigation-layout/process-navigation-layout.tsx';
@@ -235,11 +235,9 @@ export const Index: React.FC = () => {
                 {notNil(serviceStorageData) ? (
                   <SummaryCard
                     title="Gewählter Termin"
-                    description={
-                      isSaturday(parseISO(serviceStorageData.date))
-                        ? `Am ${format(serviceStorageData.date, 'dd.MM.yyyy')} zwischen ${serviceStorageData.startHour} und ${serviceStorageData.endHour} Uhr`
-                        : `Am ${format(serviceStorageData.date, 'dd.MM.yyyy')} um ${serviceStorageData.startHour} Uhr`
-                    }
+                    description={`Am ${format(serviceStorageData.date, 'dd.MM.yyyy')} um ${
+                      serviceStorageData?.startHour
+                    } Uhr`}
                     interaction={{
                       label: 'Ändern',
                       onClick: () => {
