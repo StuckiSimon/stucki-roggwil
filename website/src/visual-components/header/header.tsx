@@ -20,15 +20,15 @@ export type NavItem = {
 };
 
 export const Header: React.FC<Props> = ({ accent = false, activePath }) => {
-  const { homePath, aboutPath, stockPath, bookingPath, contactPath } = usePathBuilder();
+  const { homePath, aboutPath, stockPath, motorhomePath, contactPath } = usePathBuilder();
   const navItems = [
     {
       target: stockPath(),
       label: 'Lagerfahrzeuge',
     },
     {
-      target: bookingPath(),
-      label: 'Termin buchen',
+      target: motorhomePath(),
+      label: 'Wohnmobil kaufen',
     },
     {
       target: aboutPath(),

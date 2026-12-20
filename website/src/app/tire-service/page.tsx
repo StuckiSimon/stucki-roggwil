@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default async function TireService() {
-  const { bookingPath } = usePathBuilder();
+  const { stockPath } = usePathBuilder();
 
   return (
     <Layout>
@@ -80,10 +80,10 @@ export default async function TireService() {
         </GridItem>
         <GridItem>
           <CallToActionFragment
-            title="Jetzt Termin vereinbaren"
-            text="Ganz einfach online Ihren nächsten Termin abmachen."
+            title="Auf der Suche nach einem neuen Fahrzeug?"
+            text="Entdecken Sie unsere aktuellen Lagerfahrzeuge."
           >
-            <ButtonLink href={bookingPath()}>Termin buchen</ButtonLink>
+            <ButtonLink href={stockPath()}>Lagerfahrzeuge ansehen</ButtonLink>
           </CallToActionFragment>
           <Spacer size="09" />
         </GridItem>

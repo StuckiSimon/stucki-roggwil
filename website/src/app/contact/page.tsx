@@ -7,8 +7,6 @@ import { Spacer } from '@/visual-components/spacer/spacer';
 import { fetchSanityData } from '@/sanity/client';
 import { notNil } from '@/core/util/is-nil';
 import { usePathBuilder } from '@/core/router/use-path-builder';
-import { CallToActionFragment } from '@/visual-components/call-to-action-fragment/call-to-action-fragment.tsx';
-import { ButtonLink } from '@/visual-components/button/button.tsx';
 import positionImg from './position.png';
 import styles from './page.module.scss';
 
@@ -26,7 +24,7 @@ const OPENING_HOUR_EXCEPTION_QUERY = `
   `;
 
 export default async function Contact() {
-  const { bookingPath, contactPath } = usePathBuilder();
+  const { contactPath } = usePathBuilder();
   const openingHourExceptionData = await fetchSanityData<{
     title: string;
     text: string;
@@ -102,15 +100,6 @@ export default async function Contact() {
               <Spacer size="08" />
             </>
           ) : null}
-        </GridItem>
-        <GridItem>
-          <CallToActionFragment
-            title="Sind wir gerade nicht erreichbar?"
-            text="Buchen Sie Ihren nächsten Termin ganz einfach online."
-          >
-            <ButtonLink href={bookingPath()}>Online buchen</ButtonLink>
-          </CallToActionFragment>
-          <Spacer size="09" />
         </GridItem>
       </GridContainer>
     </Layout>

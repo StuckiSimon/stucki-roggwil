@@ -25,7 +25,7 @@ const EMPLOYEES_QUERY = `
   `;
 
 export default async function About() {
-  const { aboutPath, mechJobPath, bookingPath } = usePathBuilder();
+  const { aboutPath, mechJobPath, stockPath } = usePathBuilder();
   const employees = await fetchSanityData<
     {
       firstName: string;
@@ -55,10 +55,10 @@ export default async function About() {
         <GridItem>
           <Spacer size="09" />
           <CallToActionFragment
-            title="Können wir Ihnen weiterhelfen?"
-            text="Vereinbaren Sie noch heute einen Termin mit uns und erleben Sie unseren erstklassigen Service."
+            title="Auf der Suche nach Ihrem nächsten Fahrzeug?"
+            text="Entdecken Sie unsere aktuellen Lagerfahrzeuge."
           >
-            <ButtonLink href={bookingPath()}>Termin vereinbaren</ButtonLink>
+            <ButtonLink href={stockPath()}>Lagerfahrzeuge ansehen</ButtonLink>
           </CallToActionFragment>
           <Spacer size="09" />
         </GridItem>

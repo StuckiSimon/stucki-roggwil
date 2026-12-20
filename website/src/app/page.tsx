@@ -32,7 +32,7 @@ const SERVICES_QUERY = `
 
 export default async function Home() {
   const {
-    bookingPath,
+    stockPath,
     contactPath,
     mechJobPath,
     allInclusiveLeasingPath,
@@ -80,8 +80,8 @@ export default async function Home() {
                 Wir sind die Antwort auf Ihre Fragen.
               </Typography>
               <div className={styles.buttonContainer}>
-                <ButtonLink href={bookingPath()} accent>
-                  Termin buchen
+                <ButtonLink href={stockPath()} accent>
+                  Lagerfahrzeuge
                 </ButtonLink>
                 <ButtonLink href={contactPath()} accent secondary>
                   Kontakt
